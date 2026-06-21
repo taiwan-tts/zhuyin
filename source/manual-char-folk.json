@@ -1,0 +1,104 @@
+{
+	"_source": "人工維護的字級 folk 清單（對稱於 manual-char-primary.json，當審定表沒有但人工判斷該字需要 folk）。",
+	"_note": "每筆需附 char、std、folk、why。\n\nstd 必須與 characters.json 既有讀音相符；folk 通常也應是既有讀音之一（罕見情況可破例）。build-folk-overrides.js 會把這些寫入 build/folk-overrides.json 的 characters 區塊。\n\n若加 propagateToWords:true，會額外掃 data/words.json，對每個含該字、且該字位置 std === 此筆 std 的詞，產生詞級 folk（該字位置換 folk，其他維持本調）。用於『字級 folk 應該同時遞及所有相關詞』的場景（例『頭』ㄊㄡ˙→ㄊㄡˊ 要對所有「ㄊㄡ˙」結尾的詞同時生效）。",
+	"entries": [
+		{
+			"char": "得",
+			"std": "ㄉㄜ˙",
+			"folk": "ㄉㄜˊ",
+			"why": "primary 改為 ㄉㄜ˙ 後，仍可接受 ㄉㄜˊ 變體（口語有時不輕聲）"
+		},
+		{
+			"char": "個",
+			"std": "ㄍㄜˋ",
+			"folk": "ㄍㄜ˙",
+			"why": "量詞口語常輕聲化（一個、兩個、這個）；primary 保留 ㄍㄜˋ 為書面標準音，folk 標 ㄍㄜ˙ 反映口語"
+		},
+		{
+			"char": "頭",
+			"std": "ㄊㄡ˙",
+			"folk": "ㄊㄡˊ",
+			"propagateToWords": true,
+			"why": "詞尾「-頭」教育部多標輕聲（石頭、木頭、舌頭、丫頭…），但台灣口語也常以本調 ㄊㄡˊ 念出。primary 保留 ㄊㄡˊ；對所有 std 該字位置為 ㄊㄡ˙ 的詞同時派生詞級 folk"
+		},
+		{
+			"char": "仔",
+			"std": "ㄗˇ",
+			"folk": "ㄗㄞˇ",
+			"propagateToWords": true,
+			"excludeWords": ["仔細", "仔密"],
+			"why": "primary 改 ㄗˇ 後，方言詞（歌仔戲、牛仔褲、囡仔、蚵仔、擔仔麵…）在台語/閩南語俗讀均念 ㄗㄞˇ。對所有 std 該字位置為 ㄗˇ 的詞同時派生詞級 folk。excludeWords 排除非方言用法（仔細、仔密 不該 propagate）。"
+		},
+		{
+			"char": "骨",
+			"std": "ㄍㄨˊ",
+			"folk": "ㄍㄨˇ",
+			"propagateToWords": true,
+			"why": "「骨」primary 已改 ㄍㄨˇ，但 moedict 仍把少數詞（骨頭、骨董、骨碌、-骨頭…）的 std 標 ㄍㄨˊ（教育部標準音、std 保持原樣不動）。台灣口語不分詞境一律念 ㄍㄨˇ，故對所有 std 該字位置為 ㄍㄨˊ 的詞同時派生詞級 folk。"
+		},
+		{
+			"char": "髓",
+			"std": "ㄙㄨㄟˇ",
+			"folk": "ㄙㄨㄟˊ",
+			"propagateToWords": true,
+			"excludeWords": ["恨入心髓"],
+			"why": "教育部標 ㄙㄨㄟˇ，但台灣口語幾乎一律念二聲 ㄙㄨㄟˊ（骨髓、脊髓、精髓、神髓、髓鞘…）。propagateToWords 派生到所有含「髓」的詞；excludeWords 排除「恨入心髓」這個特例（保留三聲）。"
+		},
+		{
+			"char": "攣",
+			"std": "ㄌㄩㄢˊ",
+			"folk": "ㄌㄨㄢˊ",
+			"propagateToWords": true,
+			"why": "教育部標 ㄌㄩㄢˊ（痙攣、拘攣、攣縮），但台灣口語幾乎一律念 ㄌㄨㄢˊ（與「鸞」「巒」同音）。同類字「孌、孿、臠」教育部 po=1 已是 ㄌㄨㄢˊ，唯「攣」仍標 ㄌㄩㄢˊ。propagateToWords 派生到所有含「攣」的詞（痙攣、熱痙攣、拘攣…）。"
+		},
+		{
+			"char": "蹈",
+			"std": "ㄉㄠˋ",
+			"folk": "ㄉㄠˇ",
+			"propagateToWords": true,
+			"why": "教育部標 ㄉㄠˋ，但台灣口語常念三聲 ㄉㄠˇ（舞蹈、手舞足蹈、循規蹈矩、重蹈覆轍）。propagateToWords 派生到所有含「蹈」的詞。"
+		},
+		{
+			"char": "秘",
+			"std": "ㄅㄧˋ",
+			"folk": "ㄇㄧˋ",
+			"propagateToWords": true,
+			"why": "「秘」字 primary 已是 ㄇㄧˋ（同「密」），但 moedict 在「秘魯、秘魯共和國」等詞標 ㄅㄧˋ。台灣口語不分義一律念 ㄇㄧˋ。propagateToWords 派生到所有 std 該位置為 ㄅㄧˋ 的詞。"
+		},
+		{
+			"char": "祕",
+			"std": "ㄅㄧˋ",
+			"folk": "ㄇㄧˋ",
+			"propagateToWords": true,
+			"why": "「祕」字 primary 已是 ㄇㄧˋ，但 moedict 在「便祕」等詞標 ㄅㄧˋ。台灣口語不分義一律念 ㄇㄧˋ。propagateToWords 派生到所有 std 該位置為 ㄅㄧˋ 的詞。"
+		},
+		{
+			"char": "癖",
+			"std": "ㄆㄧˇ",
+			"folk": "ㄆㄧˋ",
+			"propagateToWords": true,
+			"why": "教育部標 ㄆㄧˇ（三聲），但台灣口語常念 ㄆㄧˋ（四聲）。propagateToWords 派生到所有含「癖」詞（怪癖、潔癖、癖好、癖性、痼癖…）。"
+		},
+		{
+			"char": "焙",
+			"std": "ㄅㄟˋ",
+			"folk": "ㄆㄟˊ",
+			"propagateToWords": true,
+			"why": "教育部標 ㄅㄟˋ，但台灣口語常念 ㄆㄟˊ（同「陪」）。propagateToWords 派生到所有含「焙」詞（烘焙、焙乾、焙粉、焙茶、茶焙）。folk 屬主檔不存在的讀音。"
+		},
+		{
+			"char": "坊",
+			"std": "ㄈㄤ",
+			"folk": "ㄈㄤˇ",
+			"propagateToWords": true,
+			"why": "2024 NAER 調查「街坊」84.4% 念三聲 ㄈㄤˇ（教育部標 ㄈㄤ）。propagate 到所有「ㄈㄤ」結尾的坊詞（染坊、磨坊、藥坊…）。folk 屬主檔不存在的讀音。"
+		},
+		{
+			"char": "坊",
+			"std": "ㄈㄤ˙",
+			"folk": "ㄈㄤˇ",
+			"propagateToWords": true,
+			"why": "moedict 收「街坊/作坊」std=輕聲 ㄈㄤ˙，但台灣口語沒人輕聲、都念三聲 ㄈㄤˇ。第二條對應 std=ㄈㄤ˙ 同樣派生到含「坊」的詞。folk 屬主檔不存在的讀音。"
+		}
+	]
+}

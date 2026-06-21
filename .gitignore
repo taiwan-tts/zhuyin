@@ -1,0 +1,15 @@
+# 套件管理
+node_modules/
+
+# 來源資料快取（由 fetch 重新下載）
+# source/ 底下的 manual-*.json 與 wiktionary-misreadings.json 是人工維護資料源，須入 git
+source/cache/
+
+# 建置中間檔（由 build/merge-folk 重新產生；含完整版主檔 characters.full.json、
+# words.full.json，與 folk-overrides.json、official-primary-hints.json 等）
+build/
+
+# 編輯器與系統雜檔
+.DS_Store
+Thumbs.db
+*.log

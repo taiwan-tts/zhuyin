@@ -1,0 +1,21 @@
+本專案產出的注音資料庫以「創用 CC 姓名標示 4.0 國際」（CC BY 4.0）授權釋出。
+You are free to share and adapt the data, provided appropriate attribution is given.
+
+https://creativecommons.org/licenses/by/4.0/
+
+────────────────────────────────────────────────────────
+
+資料來源與致謝（Attribution）
+
+1. 字音資料抽取自 g0v/moedict-data：
+   https://github.com/g0v/moedict-data
+   其內容為中華民國教育部《重編國語辭典修訂本》。
+   - 教育部原始資料採「創用 CC 姓名標示－禁止改作 臺灣 3.0 版」授權；
+     教育部明示該授權之改作限制僅及於文字資料本身，
+     「不限制格式轉換及後續應用」。本專案之抽取屬格式轉換與後續應用。
+   - g0v 之機器可讀轉換（編輯著作）由貢獻者以 CC0 釋出。
+
+2. 俗讀音差異（folk-overrides.json）與詞彙連讀資料，
+   為本專案另行整理彙編。
+
+使用本資料庫時，請保留上述來源標示。
