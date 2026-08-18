@@ -241,6 +241,26 @@ function mergeManualChars(characters) {
  * 用於 moedict 沒收、但需要顯式條目的詞（例：為人 ㄨㄟˊㄖㄣˊ）。
  * 若 word 已存在，以手動 std 覆蓋。回傳合入筆數。
  */
+/**
+ * 從 source/manual-word-exclude.json 載入「不收錄詞」清單,從 words 移除。
+ * 用於 moedict 收的冷僻古詞/罕用義會干擾現代常見斷句的詞(例「和頭」古指棺材兩頭,
+ * 干擾「帽子和頭盔」「鞋子和頭巾」常見句構)。
+ */
+function applyManualExcludes(words) {
+	const file = join(ROOT, "source", "manual-word-exclude.json");
+	if (!existsSync(file)) return 0;
+	const m = JSON.parse(readFileSync(file, "utf8"));
+	let removed = 0;
+	for (const e of m.entries ?? []) {
+		if (!e.word) continue;
+		if (words[e.word]) {
+			delete words[e.word];
+			removed++;
+		}
+	}
+	return removed;
+}
+
 function mergeManualWords(words) {
 	const file = join(ROOT, "source", "manual-word-additions.json");
 	if (!existsSync(file)) return 0;
@@ -291,6 +311,10 @@ async function main() {
 		const chars = Object.keys(forceMap).join("、");
 		console.log(`詞檔（forceInWords 覆蓋）：${forced} 個字位置（針對「${chars}」）`);
 	}
+
+	// 從詞庫剔除冷僻古詞(會干擾現代常見斷句)
+	const excluded = applyManualExcludes(words);
+	if (excluded) console.log(`詞檔（手動剔除）：${excluded} 詞`);
 
 	// 手動補入詞庫:moedict 未收、但選定 primary 後沒詞條會誤讀的詞
 	const manualAdded = mergeManualWords(words);

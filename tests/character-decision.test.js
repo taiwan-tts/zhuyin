@@ -63,12 +63,12 @@ describe("decideCharacterReadings：字級讀音抽取", () => {
 			expect(r[1].primary).toBeUndefined();
 		});
 
-		it("hint 不在 readings 中：退回 moedict 第一筆，不報錯", () => {
-			// hint 提供了一個不存在的讀音時應安全降級，避免影響其他字的抽取。
+		it("hint 不在 readings 中：插入新讀音為 primary（破例注入），原讀音保留、不報錯", () => {
 			const e = entry("我", "ㄜˇ", "ㄨㄛˇ");
 			const r = decideCharacterReadings(e, "ㄒㄒㄒ");
-			expect(r[0]).toEqual({ std: "ㄜˇ", primary: true });
+			expect(r[0]).toEqual({ std: "ㄜˇ" });
 			expect(r[1]).toEqual({ std: "ㄨㄛˇ" });
+			expect(r[2]).toEqual({ std: "ㄒㄒㄒ", primary: true });
 		});
 
 		it("hint 為 undefined / null：退回預設行為", () => {
@@ -79,13 +79,20 @@ describe("decideCharacterReadings：字級讀音抽取", () => {
 			expect(decideCharacterReadings(e, undefined)[0].std).toBe("ㄏㄜˊ");
 		});
 
-		it("只有一個讀音時，hint 必為該音才有效（其他值降級）", () => {
+		it("hint 命中既有讀音：直接設為 primary，不新增筆數", () => {
 			const e = entry("一", "ㄧ");
 			expect(decideCharacterReadings(e, "ㄧ")).toEqual([
 				{ std: "ㄧ", primary: true },
 			]);
+		});
+
+		it("hint 不在字典既有讀音中（破例）：插入新讀音並設為 primary，原讀音保留為次要", () => {
+			// 例：「台」字典只收 ㄊㄞ/ㄧˊ，但異體字「臺」primary 是 ㄊㄞˊ，
+			// manual-char-primary 需要能插入這個字典沒有的讀音當 primary。
+			const e = entry("一", "ㄧ");
 			expect(decideCharacterReadings(e, "ㄦ")).toEqual([
-				{ std: "ㄧ", primary: true },
+				{ std: "ㄧ" },
+				{ std: "ㄦ", primary: true },
 			]);
 		});
 	});

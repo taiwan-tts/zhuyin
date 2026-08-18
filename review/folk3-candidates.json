@@ -39035,10 +39035,22 @@
 			"dictWordTotal": 225,
 			"decided": true,
 			"finalAction": {
-				"kind": "skip"
+				"kind": "words",
+				"wordFolks": [
+					{ "word": "外露", "folk": "ㄌㄡˋ" },
+					{ "word": "顯露", "folk": "ㄌㄡˋ" },
+					{ "word": "表露", "folk": "ㄌㄡˋ" },
+					{ "word": "披露", "folk": "ㄌㄡˋ" },
+					{ "word": "洩露", "folk": "ㄌㄡˋ" },
+					{ "word": "泄露", "folk": "ㄌㄡˋ" },
+					{ "word": "透露", "folk": "ㄌㄡˋ" },
+					{ "word": "揭露", "folk": "ㄌㄡˋ" },
+					{ "word": "裸露", "folk": "ㄌㄡˋ" },
+					{ "word": "露餡", "folk": "ㄌㄡˋ" },
+					{ "word": "露背", "folk": "ㄌㄡˋ" }
+				]
 			},
-			"decision": "cat3-skip",
-			"skip": true
+			"decision": "cat3-words"
 		},
 		{
 			"char": "螞",

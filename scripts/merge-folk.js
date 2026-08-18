@@ -115,15 +115,28 @@ function cascadeFolk(words, characters) {
 		if (entry.folk) sources.push({ word, std: entry.std, folk: entry.folk });
 	}
 
+	// 索引:某字 → 含該字的詞清單(用於 cascade 找含 src.word 的詞,
+	// 只需查含 src 首字的詞即可,不必掃 148k 全詞庫)
+	const wordsByContainedChar = new Map();
+	for (const word of Object.keys(words)) {
+		const seen = new Set([...word]);
+		for (const ch of seen) {
+			if (!wordsByContainedChar.has(ch)) wordsByContainedChar.set(ch, []);
+			wordsByContainedChar.get(ch).push(word);
+		}
+	}
+
 	let cascaded = 0;
 	const warnings = [];
 
 	for (const src of sources) {
 		const srcChars = [...src.word];
 		const srcLen = srcChars.length;
+		const cands = wordsByContainedChar.get(srcChars[0]) ?? [];
 
-		for (const [target, entry] of Object.entries(words)) {
+		for (const target of cands) {
 			if (target === src.word) continue;
+			const entry = words[target];
 			if (entry.folk) continue; // 已有 folk 不覆蓋
 			if (!target.includes(src.word)) continue;
 

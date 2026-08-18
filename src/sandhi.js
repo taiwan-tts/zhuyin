@@ -13,6 +13,15 @@ export const TONE = {
 
 const ALL_TONE_MARKS = new Set(["ˊ", "ˇ", "ˋ", "˙"]);
 
+// 數字符號集合：用於偵測「數字串」（逐字唸法，如電話號碼/門牌/樓名）情境，
+// 數字串中的「一」保持本調，不套用規則 A（見 RULES.md 規則 A「單念、序數、
+// 詞尾、數字串」例外）。例：一〇一（大樓）、二一〇、一一九（純數字唸法）。
+// 注意：不含「十百千萬億」等位值單位字——「一千」「一百」是有效數值組合詞
+// （1000、100），「一」須正常變調，不屬於逐字唸法（跟「一〇一」不同）。
+const DIGIT_CHARS = new Set([
+	"〇", "一", "二", "三", "四", "五", "六", "七", "八", "九", "零",
+]);
+
 /** 取得注音字串的聲調符號（無號的一聲回傳 ""） */
 export function toneOf(zhuyin) {
 	if (!zhuyin) return "";
@@ -57,6 +66,13 @@ function applyYiSandhi(s) {
 		if (s[i].char !== "一") continue;
 		const next = s[i + 1];
 		if (!next) continue; // 詞尾/單念，維持本調
+		// 序數語境：「第+一」結構（第一名、第一班、第一次、第一個…），「一」保留本調
+		const prev = s[i - 1];
+		if (prev && prev.char === "第") continue;
+		// 數字串語境：下一字為數字符號（電話號碼/門牌/樓名等逐字唸法，如「一〇一」
+		// 「一一九」「三〇一」），「一」保留本調，不套用規則 A。
+		// 「十一月」不受影響：「一」下一字是「月」，不在數字符號集合中。
+		if (DIGIT_CHARS.has(next.char)) continue;
 		if (isFourth(next.zhuyin)) {
 			s[i].zhuyin = withTone(s[i].zhuyin, TONE.SECOND);
 		} else if (

@@ -29,9 +29,16 @@ export function decideCharacterReadings(entry, primaryHint) {
 	}
 	if (readings.length === 0) return readings;
 
-	// 決定 primary：若有 hint 且 hint 在 readings 中，就用 hint；否則用第一筆
-	const hintIndex =
+	// 決定 primary：若有 hint 且 hint 在 readings 中，就用 hint；否則用第一筆。
+	// 若 hint 不在字典既有讀音中（破例：如「台」字典只收 ㄊㄞ/ㄧˊ，但異體字「臺」
+	// primary 是 ㄊㄞˊ，manual-char-primary 需要插入這個字典沒有的讀音當 primary），
+	// 就把 hint 插入 readings 陣列（不覆蓋既有讀音，只是新增一筆並設為 primary）。
+	let hintIndex =
 		primaryHint != null ? readings.findIndex((r) => r.std === primaryHint) : -1;
+	if (primaryHint != null && hintIndex < 0) {
+		readings.push({ std: primaryHint });
+		hintIndex = readings.length - 1;
+	}
 	const primaryIndex = hintIndex >= 0 ? hintIndex : 0;
 	readings[primaryIndex].primary = true;
 	return readings;
