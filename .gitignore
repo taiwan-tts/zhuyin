@@ -1,18 +1,18 @@
 # 套件管理
 node_modules/
 
-# 來源資料快取（由 fetch 重新下載）
-# source/ 底下的 manual-*.json 與 wiktionary-misreadings.json 是人工維護資料源，須入 git
-source/cache/
-
-# 建置中間檔（由 build/merge-folk 重新產生；含完整版主檔 characters.full.json、
-# words.full.json，與 folk-overrides.json、official-primary-hints.json 等）
+# 建置中間檔與下載快取（pnpm run build 會自動重新產生、缺檔時自動下載）：
+# cache/（moedict、教育部官方檔）、base.*.json、*.full.json、release/（發布附件）、
+# trace.json、verify.json、parity/（一致性測試標準答案）、official/、audit/ 等
 build/
 
 # 編輯器與系統雜檔
 .DS_Store
 Thumbs.db
 *.log
+
+# 對外產物（由 pnpm run build 產生；發布時由 CI 建置並附在 GitHub Release）
+dist/
 
 # Python
 **/__pycache__/

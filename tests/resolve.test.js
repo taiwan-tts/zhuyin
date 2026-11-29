@@ -11,14 +11,14 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "@rstest/core";
-import { resolve } from "../src/resolver.js";
+import { resolve } from "./support/resolver.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 
-const words = JSON.parse(readFileSync(join(ROOT, "data", "words.json"), "utf8"));
+const words = JSON.parse(readFileSync(join(ROOT, "dist", "data", "words.json"), "utf8"));
 const characters = JSON.parse(
-	readFileSync(join(ROOT, "data", "characters.json"), "utf8")
+	readFileSync(join(ROOT, "dist", "data", "characters.json"), "utf8")
 );
 const fixtures = JSON.parse(
 	readFileSync(join(__dirname, "fixtures", "resolve-cases.json"), "utf8")

@@ -1,39 +1,43 @@
 {
-	"name": "zhuyin-tw-data",
-	"version": "0.1.0",
-	"description": "台灣繁體中文注音資料庫：語言無關的字音與詞彙注音資料，可編譯成任何程式語言的套件",
+	"name": "@taiwan-tts/zhuyin",
+	"version": "0.3.0",
+	"description": "台灣繁體中文注音：斷詞、破音字、台灣俗讀音與變調（JS／Python／Kotlin）",
 	"type": "module",
-	"license": "CC-BY-4.0",
-	"main": "./dist/index.cjs",
-	"module": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"license": "SEE LICENSE IN LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/taiwan-tts/zhuyin.git"
+	},
+	"main": "./dist/js/index.cjs",
+	"module": "./dist/js/index.js",
+	"types": "./dist/js/index.d.ts",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js",
-			"require": "./dist/index.cjs"
+			"types": "./dist/js/index.d.ts",
+			"import": "./dist/js/index.js",
+			"require": "./dist/js/index.cjs"
 		}
 	},
 	"files": [
-		"dist/"
+		"dist/js/",
+		"LICENSE",
+		"LICENSES/"
 	],
 	"scripts": {
-		"fetch": "node scripts/fetch-source.js",
-		"official-hints": "node scripts/build-official-hints.js",
-		"build:main": "node scripts/build.js",
-		"folk-candidates": "node scripts/build-folk-candidates.js",
-		"folk2-candidates": "node scripts/build-folk2-candidates.js",
-		"folk3-parse": "node scripts/parse-folk3-source.js",
-		"folk3-candidates": "node scripts/build-folk3-candidates.js",
-		"build:folk-overrides": "node scripts/build-folk-overrides.js",
-		"build:merge-folk": "node scripts/merge-folk.js",
-		"build:compact": "node scripts/emit-compact.js",
-		"build:dist-js": "node scripts/build-dist.js",
-		"build:dist-py": "node scripts/build-dist-py.js",
-		"build": "pnpm run build:main && pnpm run build:folk-overrides && pnpm run build:merge-folk && pnpm run build:compact && pnpm run build:dist-js && pnpm run build:dist-py",
-		"review": "node scripts/review-server.js",
-		"sync-app": "node scripts/sync-app.js",
-		"test": "rstest"
+		"fetch": "node pipeline/fetch-source.js",
+		"build": "pnpm run build:prepare && pnpm run build:base && pnpm run build:folk && pnpm run build:compact && pnpm run build:verify && pnpm run build:dist-js && pnpm run build:dist-py",
+		"build:prepare": "node pipeline/prepare.js",
+		"build:base": "node pipeline/build-base.js",
+		"build:folk": "node pipeline/build-folk.js",
+		"build:compact": "node pipeline/emit-compact.js && node pipeline/compact-fix.js",
+		"build:verify": "node pipeline/verify.js",
+		"build:dist-js": "node pipeline/build-dist-js.js",
+		"build:dist-py": "node pipeline/build-dist-py.js",
+		"sync-app": "node tools/sync-app.js",
+		"test": "node tests/run.js",
+		"test:parity": "node tests/gen-parity.js",
+		"official-hints": "node pipeline/fetch-source.js --official && node tools/official-export/build-official-hints.js",
+		"release:package": "node pipeline/package-release.js"
 	},
 	"keywords": [
 		"zhuyin",
@@ -49,5 +53,6 @@
 		"exceljs": "^4.4.0",
 		"fflate": "^0.8.3",
 		"xz-decompress": "^0.2.2"
-	}
+	},
+	"packageManager": "pnpm@12.21.0"
 }

@@ -1,0 +1,29 @@
+# TaiwanTTS/zhuyin 的 Python 套件。
+# 這是範本：pipeline/build-dist-py.js 會把它複製到 dist/python/（version 依 package.json 填入），
+# 並在同一處產生 taiwan_tts_zhuyin.py（內建資料、無外部相依）。dist/python/ 就是可安裝的套件。
+#
+# 安裝（uv，使用 GitHub Release 附的 wheel）：
+#   [project] dependencies = ["taiwan-tts-zhuyin"]
+#   [tool.uv.sources]
+#   taiwan-tts-zhuyin = { url = "https://github.com/taiwan-tts/zhuyin/releases/download/vX.Y.Z/taiwan_tts_zhuyin-X.Y.Z-py3-none-any.whl" }
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taiwan-tts-zhuyin"
+version = "0.3.0"
+description = "台灣繁體中文注音：斷詞、破音字、台灣俗讀音與變調"
+requires-python = ">=3.8"
+# 取自教育部辭典的內容另依 CC BY-ND 3.0 TW，詳見 repo 根目錄的 LICENSE
+license = "PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-4.0"
+keywords = ["zhuyin", "bopomofo", "注音", "繁體中文", "台灣", "破音字"]
+
+[project.urls]
+Homepage = "https://github.com/taiwan-tts/zhuyin"
+License = "https://github.com/taiwan-tts/zhuyin/blob/main/LICENSE"
+
+[tool.setuptools]
+# 只打包產生出來的單檔模組
+py-modules = ["taiwan_tts_zhuyin"]

@@ -1,0 +1,46 @@
+# 推送 vX.Y.Z tag 時：建置、測試，並建立 GitHub Release，附上三個附件：
+#   taiwan-tts-zhuyin-X.Y.Z.tgz、taiwan_tts_zhuyin-X.Y.Z-py3-none-any.whl、zhuyin-data-X.Y.Z.zip
+# Release 說明取自 CHANGELOG.md 中該版本的段落。
+# Kotlin AAR 不在這裡產生：JitPack 從同一個 tag 建置，建置前會下載這裡附的 zhuyin-data（見 jitpack.yml），
+# 所以要等這個 workflow 跑完、release 建好之後，下游才第一次向 JitPack 要這個版本。
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - name: 確認 tag 與 package.json 的版本一致
+        shell: bash
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "tag ${GITHUB_REF_NAME} 與 package.json 的版本 ${version} 不一致" >&2
+            exit 1
+          fi
+
+      - run: pnpm run build
+      - run: pnpm test
+      - run: pnpm run release:package
+
+      - name: 建立 GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "${GITHUB_REF_NAME}" \
+            "build/release/taiwan-tts-zhuyin-${version}.tgz" \
+            "build/release/taiwan_tts_zhuyin-${version}-py3-none-any.whl" \
+            "build/release/zhuyin-data-${version}.zip" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes-file build/release/notes.md

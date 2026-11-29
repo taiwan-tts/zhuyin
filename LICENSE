@@ -1,21 +1,62 @@
-本專案產出的注音資料庫以「創用 CC 姓名標示 4.0 國際」（CC BY 4.0）授權釋出。
-You are free to share and adapt the data, provided appropriate attribution is given.
+TaiwanTTS/zhuyin 授權說明
 
-https://creativecommons.org/licenses/by/4.0/
+本專案分為「資料」與「程式碼」兩部分，各自適用不同授權；
+取自上游來源的內容則仍依其原始授權。三者說明如下。
 
-────────────────────────────────────────────────────────
+Required Notice: Copyright (c) 2026 Mu-Tsun Tsai
 
-資料來源與致謝（Attribution）
+════════════════════════════════════════════════════════════════
+一、資料：創用 CC 姓名標示－非商業性 4.0 國際（CC BY-NC 4.0）
+════════════════════════════════════════════════════════════════
 
-1. 字音資料抽取自 g0v/moedict-data：
-   https://github.com/g0v/moedict-data
-   其內容為中華民國教育部《重編國語辭典修訂本》。
-   - 教育部原始資料採「創用 CC 姓名標示－禁止改作 臺灣 3.0 版」授權；
-     教育部明示該授權之改作限制僅及於文字資料本身，
-     「不限制格式轉換及後續應用」。本專案之抽取屬格式轉換與後續應用。
-   - g0v 之機器可讀轉換（編輯著作）由貢獻者以 CC0 釋出。
+適用範圍：本專案自己的貢獻，包括
+  - 俗讀音差異（folk）與其審定結果（src/assets/）；
+  - 詞彙連讀與變調旗標（例如 sandhi: false）；
+  - 字的主要讀音（primary）矯正、詞庫的補入與剔除；
+  - 資料的選擇與編排（dist/data/ 精簡版、各語言產物內嵌的資料）。
 
-2. 俗讀音差異（folk-overrides.json）與詞彙連讀資料，
-   為本專案另行整理彙編。
+全文：LICENSES/CC-BY-NC-4.0.txt
+網址：https://creativecommons.org/licenses/by-nc/4.0/
 
-使用本資料庫時，請保留上述來源標示。
+════════════════════════════════════════════════════════════════
+二、程式碼：PolyForm Noncommercial License 1.0.0
+════════════════════════════════════════════════════════════════
+
+適用範圍：本專案所有程式碼，包括 JavaScript（src/js/、dist/js/）、Python（src/python/、dist/python/）、
+Kotlin（src/kotlin/）的引擎實作與變調規則，以及建置管線（pipeline/）、測試（tests/）與工具（tools/）。
+
+全文：LICENSES/PolyForm-Noncommercial-1.0.0.md
+網址：https://polyformproject.org/licenses/noncommercial/1.0.0
+
+════════════════════════════════════════════════════════════════
+三、上游來源：依其原始授權，不受上述非商用限制
+════════════════════════════════════════════════════════════════
+
+1. 中華民國教育部《重編國語辭典修訂本》
+   - 授權：創用 CC 姓名標示－禁止改作 3.0 臺灣（CC BY-ND 3.0 TW）。
+     https://creativecommons.org/licenses/by-nd/3.0/tw/
+   - 教育部明示該授權之改作限制僅及於文字資料本身，不限制格式轉換及後續應用；
+     本專案之抽取屬格式轉換與後續應用。
+   - 該授權允許商業利用，且禁止轉授權者附加額外限制。因此，本專案資料中
+     取自教育部辭典的內容（字詞與其標準讀音 std）仍依 CC BY-ND 3.0 TW 授權，
+     第一節的非商用條款不及於這些內容。
+   - 來源：https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_reviseddict_download.html
+
+2. g0v/moedict-data（教育部辭典的機器可讀轉換）
+   - 授權：CC0 1.0（公眾領域貢獻宣告）。
+   - 來源：https://github.com/g0v/moedict-data
+
+3. 國家教育研究院《一字多音審訂表常用語音調查報告》（2024）
+   - 本專案僅以其調查結果作為俗讀音審定的參考依據，審定結果為本專案的貢獻。
+
+4. 維基詞典《附錄:台灣常見誤讀字列表》
+   - 授權：創用 CC 姓名標示－相同方式分享（CC BY-SA）。
+     https://zh.wiktionary.org/zh-hant/Appendix:台灣常見誤讀字列表
+   - 本專案早期以該表作為第 2 類俗讀音（正音 vs 俗讀）的候選來源之一，經人工審定後收錄；
+     src/assets/ 中來源標為第 2 類（from: cat2）的部分俗讀條目源自該表。
+     源自該表的內容依其原始授權（CC BY-SA）。
+
+════════════════════════════════════════════════════════════════
+
+使用本專案時，請保留本檔與上述來源標示。
+商業使用本專案的資料或程式碼，請另洽著作權人取得授權。

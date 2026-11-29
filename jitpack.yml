@@ -1,0 +1,13 @@
+# JitPack 建置設定：從 git tag 建置 src/kotlin/ 底下的 Android AAR。
+# 下游座標：com.github.taiwan-tts:zhuyin:vX.Y.Z（tag 必須與 package.json 的 version 一致，見 src/kotlin/zhuyin/build.gradle.kts）
+#
+# dist/ 不進 git，AAR 要打包的資料（dist/data/）從同一個 tag 的 GitHub Release 下載
+# （由 .github/workflows/release.yml 建立）。所以 release 建好之前，不要向 JitPack 要這個版本。
+# 用 sh 執行 gradlew，避免 Windows 上提交時 gradlew 少了執行權限。
+jdk:
+  - openjdk21
+before_install:
+  - curl -fsSL -o /tmp/zhuyin-data.zip "https://github.com/taiwan-tts/zhuyin/releases/download/${VERSION}/zhuyin-data-${VERSION#v}.zip"
+  - mkdir -p dist/data && unzip -o /tmp/zhuyin-data.zip -d dist/data
+install:
+  - cd src/kotlin && sh ./gradlew :zhuyin:publishToMavenLocal --console=plain

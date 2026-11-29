@@ -8,7 +8,7 @@ import {
 	longestMatchSegments,
 	canSimplifyWord,
 	simplifyWords,
-} from "../src/word-simplification.js";
+} from "../pipeline/lib/word-simplification.js";
 
 describe("longestMatchSegments：最長匹配切詞", () => {
 	it("有匹配子詞時，切出最長子詞", () => {

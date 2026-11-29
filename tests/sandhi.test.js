@@ -5,7 +5,7 @@
 // 不負責詞邊界處理，故保留中性。本測試直接驗 applySandhi 本身的行為。
 
 import { describe, it, expect } from "@rstest/core";
-import { applySandhi } from "../src/sandhi.js";
+import { applySandhi } from "../src/js/sandhi.js";
 
 // 把「字 + 注音」陣列包成 sandhi 需要的 syllable 結構
 function syl(pairs) {

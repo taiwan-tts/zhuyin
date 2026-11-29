@@ -15,7 +15,7 @@ import {
 	allReadingsOf,
 	firstReadingOf,
 	normalizeNeutral,
-} from "../src/word-decision.js";
+} from "../pipeline/lib/word-decision.js";
 
 // 建一個模擬 moedict entry：title + 一到多筆 heteronyms（bopomofo 字串，空格分隔逐字）。
 function entry(title, ...bopomofos) {

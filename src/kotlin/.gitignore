@@ -1,0 +1,7 @@
+# Gradle 建置產物與本機設定
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml

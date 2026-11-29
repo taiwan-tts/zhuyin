@@ -1,7 +1,7 @@
 // 單字讀音抽取的測試：覆蓋 moedict 重排序導致 primary 跑錯的真實案例。
 
 import { describe, it, expect } from "@rstest/core";
-import { decideCharacterReadings } from "../src/character-decision.js";
+import { decideCharacterReadings } from "../pipeline/lib/character-decision.js";
 
 // 建模擬 moedict 字條目：title + heteronyms bopomofo 字串列表。
 function entry(title, ...bopomofos) {

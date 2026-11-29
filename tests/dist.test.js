@@ -1,7 +1,7 @@
 // dist/ 打包版本的整合測試。
 //
 // 與 resolve.test.js 的差別：
-//   - resolve.test.js 直接用 src/resolver.js（測試用「最簡引擎模擬」，刻意關閉三聲連讀）
+//   - resolve.test.js 直接用 tests/support/resolver.js（測試用「最簡引擎模擬」，刻意關閉三聲連讀）
 //   - 本檔用 dist/index.js（對外打包 API，含完整的兩階段三聲連讀變調與 folk 開關）
 //
 // 用途：驗證最終使用者拿到的 resolve() 行為正確，覆蓋 sandhi/folk 選項各組合。
@@ -9,7 +9,7 @@
 // 跑前須先執行 `pnpm run build-dist` 確保 dist/index.js 是最新。
 
 import { describe, it, expect } from "@rstest/core";
-import { resolve } from "../dist/index.js";
+import { resolve } from "../dist/js/index.js";
 
 describe("dist resolve(): 預設行為（sandhi=true, folk=true）", () => {
 	it("展覽館：詞內 ≥ 3 連續三聲 → 二二三", () => {
