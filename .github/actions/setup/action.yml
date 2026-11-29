@@ -22,7 +22,11 @@ runs:
         distribution: temurin
         java-version: 21
 
+    # 預設會安裝已不存在的舊套件「tools」而失敗，改成只裝 platform-tools；
+    # compileSdk 的平台由 AGP 建置時自動下載（授權已由這個 action 接受）
     - uses: android-actions/setup-android@v3
+      with:
+        packages: platform-tools
 
     # moedict 依 pipeline/lib/sources.js 鎖定版本；快取鍵跟著該檔變，版本不變就不必重新下載
     - uses: actions/cache@v4
