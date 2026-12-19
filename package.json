@@ -1,6 +1,6 @@
 {
 	"name": "@taiwan-tts/zhuyin",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "台灣繁體中文注音：斷詞、破音字、台灣俗讀音與變調（JS／Python／Kotlin）",
 	"type": "module",
 	"license": "SEE LICENSE IN LICENSE",

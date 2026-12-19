@@ -22,7 +22,7 @@ const APP_FILES = [
 
 // 每個目標：project 為下游專案資料夾（存在才同步），dir 為其中的目的資料夾，files 為 [來源, 目的檔名]
 const TARGETS = [
-	{ project: "Games/kid-choice", dir: "app/src/main/assets/zhuyin-data", files: APP_FILES },
+	{ project: "TotSide/kid-choice", dir: "app/src/main/assets/zhuyin-data", files: APP_FILES },
 	{ project: "Android/melo-test", dir: "app/src/main/assets/zhuyin-data", files: APP_FILES },
 	{
 		project: "TaiwanTTS/melo-train",

@@ -57,7 +57,7 @@
 
 - **唯一來源是 `package.json` 的 `version`**。`build:dist-js`、`build:dist-py` 寫進 JS／Python 產物（也改寫
   `dist/python/pyproject.toml`）；Kotlin 由 `src/kotlin/zhuyin/build.gradle.kts` 讀 package.json 產生 `ZhuyinVersion.kt`。
-- semver：major＝資料格式或 API 不相容；minor＝規則改變、會影響讀音；patch＝資料修正。變更記在 [CHANGELOG.md](./CHANGELOG.md)。
+- semver：major＝資料格式或 API 不相容；minor＝刻意改變規則或判定邏輯、會影響讀音；patch＝資料修正，包括修正錯誤的讀音（即使輸出因此改變）。變更記在 [CHANGELOG.md](./CHANGELOG.md)。
 - **只走 GitHub，不發布到 npm、PyPI、Maven Central**。推送 `vX.Y.Z` tag 後，`.github/workflows/release.yml` 建置、測試，
   建立 GitHub Release 並附上 `taiwan-tts-zhuyin-X.Y.Z.tgz`（JS）、`taiwan_tts_zhuyin-X.Y.Z-py3-none-any.whl`（Python）、
   `zhuyin-data-X.Y.Z.zip`（資料）。附件由 `pnpm run release:package` 產生，本機也能跑。
@@ -97,7 +97,7 @@ pnpm run sync-app  # （過渡期）複製到 kid-choice、melo-test、melo-trai
 - **用真正的引擎決定存法**：由短到長處理每個詞，先試著存成 `{}`、用 `src/js/engine.js` 實際念一次，
   標準音與所有有指定的俗讀位置都等於預期才存 `{}`，否則存明確的 `std`／`folk`。
 
-**產出**（v0.3.0）：9,917 字、149,046 詞（約 89% 詞讀音可推算、省略 `std`）；消費端精簡版 138,449 詞。
+**產出**（v0.3.1）：9,917 字、149,046 詞（約 89% 詞讀音可推算、省略 `std`）；消費端精簡版 138,449 詞。
 有俗讀音的字 58 個、詞約 2,200 個（含兒化詞的拆開念）。
 
 ## 修改讀音的方式
